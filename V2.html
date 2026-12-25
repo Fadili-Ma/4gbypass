@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Morocco 4G Server Monitor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111827;
+            color: #f9fafb;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            padding: 26px;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            font-size: 42px;
+        }
+
+        h1 {
+            margin: 10px 0;
+            font-size: 23px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #d1d5db;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #4b5563;
+            border-radius: 9px;
+            background: #111827;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: #f97316;
+        }
+
+        .status {
+            margin-top: 22px;
+            padding: 13px;
+            border-radius: 9px;
+            background: #111827;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .indicator {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: #6b7280;
+        }
+
+        .indicator.running {
+            background: #22c55e;
+        }
+
+        .timer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 65px;
+            font-weight: bold;
+            color: #fb923c;
+        }
+
+        .timer-label {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 11px;
+        }
+
+        .details {
+            margin-top: 23px;
+            padding: 15px;
+            background: #111827;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 2;
+            overflow-wrap: anywhere;
+        }
+
+        .details strong {
+            color: white;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px 8px;
+            border: none;
+            border-radius: 9px;
+            background: #f97316;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ea580c;
+        }
+
+        button.secondary {
+            background: #374151;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .notice {
+            margin-top: 20px;
+            color: #9ca3af;
+            font-size: 11px;
+            line-height: 1.7;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="header">
+        <div class="logo">📡</div>
+        <h1>Morocco 4G Monitor</h1>
+        <div class="subtitle">
+            Select an Ookla server and monitor connection requests.
+        </div>
+    </header>
+
+    <label for="serverSelect">Select Server</label>
+
+    <select id="serverSelect">
+        <option value="orange_rabat">
+            Orange - Rabat (ID: 24469)
+        </option>
+
+        <option value="orange_casablanca">
+            Orange - Casablanca (ID: 40703)
+        </option>
+
+        <option value="inwi">
+            INWI - Nouaceur (ID: 72894)
+        </option>
+
+        <option value="iam_casablanca">
+            Maroc Telecom - Casablanca (ID: 18214)
+        </option>
+
+        <option value="iam_rabat">
+            Maroc Telecom - Rabat (ID: 54524)
+        </option>
+
+        <option value="iam_marrakech">
+            Maroc Telecom - Marrakech (ID: 18603)
+        </option>
+
+        <option value="iam_fes">
+            Maroc Telecom - Fes (ID: 18752)
+        </option>
+
+        <option value="hostoweb_fes">
+            HOSTOWEB - Fes (ID: 4501)
+        </option>
+    </select>
+
+    <label for="intervalSelect">Request Interval</label>
+
+    <select id="intervalSelect">
+        <option value="5">Every 5 seconds</option>
+        <option value="10">Every 10 seconds</option>
+        <option value="15">Every 15 seconds</option>
+        <option value="30">Every 30 seconds</option>
+        <option value="60">Every 60 seconds</option>
+    </select>
+
+    <div class="status">
+        <span class="indicator" id="indicator"></span>
+        <span id="statusText">Monitor stopped</span>
+    </div>
+
+    <div class="timer" id="timer">5</div>
+
+    <div class="timer-label">
+        NEXT REQUEST IN SECONDS
+    </div>
+
+    <div class="details">
+        <div><strong>Server:</strong> <span id="serverName">Orange Rabat</span></div>
+        <div><strong>Server ID:</strong> <span id="serverId">24469</span></div>
+        <div><strong>Protocol:</strong> HTTP</div>
+        <div><strong>Endpoint:</strong> upload.php</div>
+        <div><strong>Requests:</strong> <span id="requestCount">0</span></div>
+        <div><strong>Last Attempt:</strong> <span id="lastRequest">None</span></div>
+    </div>
+
+    <div class="buttons">
+        <button id="startButton" onclick="startMonitor()">
+            Start Monitor
+        </button>
+
+        <button class="secondary" id="stopButton"
+                onclick="stopMonitor()" disabled>
+            Stop
+        </button>
+    </div>
+
+    <p class="notice">
+        This tool periodically attempts to contact the selected
+        Ookla upload endpoint. A successful request is not proof
+        of a completed upload test. It does not bypass ISP speed
+        restrictions or guarantee higher download speeds.
+    </p>
+
+</main>
+
+<script>
+    const SERVERS = {
+        orange_rabat: {
+            name: "Orange Rabat",
+            id: "24469",
+            url: "http://speedtestrabat3.meditel.net.ma:8080/speedtest/upload.php"
+        },
+
+        orange_casablanca: {
+            name: "Orange Casablanca",
+            id: "40703",
+            url: "http://speedtestcasa3.meditel.net.ma:8080/speedtest/upload.php"
+        },
+
+        inwi: {
+            name: "INWI Nouaceur",
+            id: "72894",
+            url: "http://speedtest10g.inwi.co.ma:8080/speedtest/upload.php"
+        },
+
+        iam_casablanca: {
+            name: "Maroc Telecom Casablanca",
+            id: "18214",
+            url: "http://casablancast.iam.ma:8080/speedtest/upload.php"
+        },
+
+        iam_rabat: {
+            name: "Maroc Telecom Rabat",
+            id: "54524",
+            url: "http://rabatst.iam.ma:8080/speedtest/upload.php"
+        },
+
+        iam_marrakech: {
+            name: "Maroc Telecom Marrakech",
+            id: "18603",
+            url: "http://marrakechst.iam.ma:8080/speedtest/upload.php"
+        },
+
+        iam_fes: {
+            name: "Maroc Telecom Fes",
+            id: "18752",
+            url: "http://fesst.iam.ma:8080/speedtest/upload.php"
+        },
+
+        hostoweb_fes: {
+            name: "HOSTOWEB Fes",
+            id: "4501",
+            url: "http://speedtest-fez1.hostoweb.com:8080/speedtest/upload.php"
+        }
+    };
+
+    let running = false;
+    let timer = null;
+    let countdown = 5;
+    let requestCount = 0;
+
+    const serverSelect = document.getElementById("serverSelect");
+    const intervalSelect = document.getElementById("intervalSelect");
+
+    const timerElement = document.getElementById("timer");
+    const statusElement = document.getElementById("statusText");
+    const indicator = document.getElementById("indicator");
+
+    const requestCountElement = document.getElementById("requestCount");
+    const lastRequestElement = document.getElementById("lastRequest");
+
+    const startButton = document.getElementById("startButton");
+    const stopButton = document.getElementById("stopButton");
+
+    function updateServerDetails() {
+        const server = SERVERS[serverSelect.value];
+
+        document.getElementById("serverName").textContent = server.name;
+        document.getElementById("serverId").textContent = server.id;
+    }
+
+    function sendRequest() {
+        const server = SERVERS[serverSelect.value];
+
+        const url = server.url +
+            "?t=" + Date.now();
+
+        /*
+         * GET request to the selected endpoint.
+         * This does NOT perform a real Ookla upload test.
+         */
+        fetch(url, {
+            method: "GET",
+            mode: "no-cors",
+            cache: "no-store"
+        }).catch(function(error) {
+            console.error("Request error:", error);
+        });
+
+        requestCount++;
+
+        requestCountElement.textContent = requestCount;
+        lastRequestElement.textContent =
+            new Date().toLocaleTimeString();
+
+        statusElement.textContent = "Request attempted";
+    }
+
+    function tick() {
+        if (!running) return;
+
+        countdown--;
+
+        timerElement.textContent = countdown;
+
+        if (countdown <= 0) {
+            sendRequest();
+
+            countdown = Number(intervalSelect.value);
+        }
+    }
+
+    function startMonitor() {
+        if (running) return;
+
+        running = true;
+
+        countdown = Number(intervalSelect.value);
+        timerElement.textContent = countdown;
+
+        indicator.classList.add("running");
+        statusElement.textContent = "Monitor running";
+
+        startButton.disabled = true;
+        stopButton.disabled = false;
+        serverSelect.disabled = true;
+        intervalSelect.disabled = true;
+
+        sendRequest();
+
+        timer = setInterval(tick, 1000);
+    }
+
+    function stopMonitor() {
+        if (!running) return;
+
+        running = false;
+
+        clearInterval(timer);
+        timer = null;
+
+        indicator.classList.remove("running");
+        statusElement.textContent = "Monitor stopped";
+
+        startButton.disabled = false;
+        stopButton.disabled = true;
+        serverSelect.disabled = false;
+        intervalSelect.disabled = false;
+
+        timerElement.textContent = "—";
+    }
+
+    serverSelect.addEventListener("change", updateServerDetails);
+
+    intervalSelect.addEventListener("change", function() {
+        if (!running) {
+            countdown = Number(intervalSelect.value);
+            timerElement.textContent = countdown;
+        }
+    });
+
+    updateServerDetails();
+</script>
+
+</body>
+</html>
