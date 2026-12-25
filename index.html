@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff7900">
+
+    <title>Orange Morocco - Connection Monitor</title>
+
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --text: #333333;
+            --heading: #2c3e50;
+            --primary: #ff7900;
+            --success: #16a34a;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1a1a1a;
+                --card: #2c2c2c;
+                --text: #e0e0e0;
+                --heading: #ffffff;
+                --shadow: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notification-bar {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            margin: auto;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 25px 18px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        h1 {
+            color: var(--heading);
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 17px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .countdown {
+            width: 120px;
+            height: 120px;
+            margin: 25px auto;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 42px;
+            line-height: 120px;
+            font-weight: bold;
+        }
+
+        .server {
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 8px;
+            direction: ltr;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+        }
+
+        .status {
+            font-weight: bold;
+            color: var(--success);
+            margin-top: 15px;
+        }
+
+        .note {
+            font-size: 13px;
+            opacity: 0.75;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .hidden-frame {
+            display: none;
+            width: 0;
+            height: 0;
+            border: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="notification-bar">
+        Orange Morocco - Connection Monitor
+    </div>
+
+    <main class="container">
+        <div class="card">
+
+            <h1>اختبار اتصال Orange Morocco</h1>
+
+            <h2>
+                يتم إرسال طلب اتصال جديد كل 5 ثوانٍ.
+                اترك الصفحة مفتوحة.
+            </h2>
+
+            <div class="countdown" id="countdown">5</div>
+
+            <div class="server">
+                <strong>Selected server:</strong>
+                <p>Orange Rabat - ID 24469</p>
+                <p>speedtestrabat3.meditel.net.ma</p>
+                <p>Port: 8080</p>
+            </div>
+
+            <div class="status" id="status">
+                جاري إرسال طلب الاتصال...
+            </div>
+
+            <p class="note">
+                Endpoint: Ookla latency.txt<br>
+                Protocol: HTTPS<br>
+                Refresh interval: 5 seconds
+            </p>
+
+        </div>
+    </main>
+
+    <iframe
+        class="hidden-frame"
+        id="connectionFrame"
+        title="Connection request">
+    </iframe>
+
+    <script>
+        "use strict";
+
+        const SERVER =
+            "https://speedtestrabat3.meditel.net.ma:8080/speedtest/latency.txt";
+
+        const countdownDisplay =
+            document.getElementById("countdown");
+
+        const statusDisplay =
+            document.getElementById("status");
+
+        const frame =
+            document.getElementById("connectionFrame");
+
+        let countdown = 5;
+
+        function sendConnectionRequest() {
+            const separator = SERVER.includes("?") ? "&" : "?";
+
+            frame.src = SERVER + separator + "t=" + Date.now();
+
+            statusDisplay.textContent =
+                "تم إرسال طلب الاتصال";
+        }
+
+        sendConnectionRequest();
+
+        setInterval(() => {
+            countdown--;
+
+            if (countdown <= 0) {
+                countdown = 5;
+                sendConnectionRequest();
+            }
+
+            countdownDisplay.textContent = countdown;
+        }, 1000);
+    </script>
+
+</body>
+</html>
