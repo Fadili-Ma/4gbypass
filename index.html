@@ -1,214 +1,275 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ff7900">
+    <meta name="theme-color" content="#111827">
 
-    <title>Orange Morocco - Connection Monitor</title>
+    <title>Orange Morocco - 4G Connection Monitor</title>
 
     <style>
-        :root {
-            --bg: #f0f2f5;
-            --card: #ffffff;
-            --text: #333333;
-            --heading: #2c3e50;
-            --primary: #ff7900;
-            --success: #16a34a;
-            --shadow: rgba(0, 0, 0, 0.1);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #1a1a1a;
-                --card: #2c2c2c;
-                --text: #e0e0e0;
-                --heading: #ffffff;
-                --shadow: rgba(255, 255, 255, 0.1);
-            }
-        }
-
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html, body {
-            min-height: 100%;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
             display: flex;
-            flex-direction: column;
-        }
-
-        .notification-bar {
-            background: var(--primary);
-            color: #ffffff;
-            text-align: center;
-            padding: 15px;
-            font-size: 16px;
-            font-weight: bold;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #111827;
+            color: #f9fafb;
         }
 
         .container {
             width: 100%;
-            max-width: 650px;
-            margin: auto;
-            padding: 25px 15px;
+            max-width: 430px;
+            padding: 30px 24px;
             text-align: center;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
         }
 
-        .card {
-            background: var(--card);
-            padding: 25px 18px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px var(--shadow);
+        .logo {
+            font-size: 42px;
+            margin-bottom: 12px;
         }
 
         h1 {
-            color: var(--heading);
-            font-size: 25px;
-            margin-bottom: 20px;
+            margin: 0 0 10px;
+            font-size: 23px;
         }
 
-        h2 {
-            font-size: 17px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-
-        .countdown {
-            width: 120px;
-            height: 120px;
-            margin: 25px auto;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            font-size: 42px;
-            line-height: 120px;
-            font-weight: bold;
-        }
-
-        .server {
-            margin: 20px 0;
-            padding: 15px;
-            background: var(--bg);
-            border-radius: 8px;
-            direction: ltr;
-            overflow-wrap: anywhere;
-            line-height: 1.8;
+        .subtitle {
+            color: #9ca3af;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
         .status {
+            margin: 25px 0;
+            padding: 14px;
+            background: #111827;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .indicator {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .timer {
+            margin: 20px 0;
+            font-size: 65px;
             font-weight: bold;
-            color: var(--success);
-            margin-top: 15px;
+            color: #fb923c;
         }
 
-        .note {
+        .timer-label {
+            color: #9ca3af;
             font-size: 13px;
-            opacity: 0.75;
-            margin-top: 20px;
-            line-height: 1.8;
         }
 
-        .hidden-frame {
-            display: none;
-            width: 0;
-            height: 0;
-            border: 0;
+        .details {
+            margin-top: 25px;
+            padding: 15px;
+            text-align: left;
+            background: #111827;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 2;
+            color: #d1d5db;
+            overflow-wrap: anywhere;
+        }
+
+        .details strong {
+            color: #ffffff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #f97316;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ea580c;
+        }
+
+        button:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            margin-top: 22px;
+            color: #6b7280;
+            font-size: 11px;
+            line-height: 1.6;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="notification-bar">
-        Orange Morocco - Connection Monitor
-    </div>
-
     <main class="container">
-        <div class="card">
 
-            <h1>اختبار اتصال Orange Morocco</h1>
+        <div class="logo">📡</div>
 
-            <h2>
-                يتم إرسال طلب اتصال جديد كل 5 ثوانٍ.
-                اترك الصفحة مفتوحة.
-            </h2>
+        <h1>Orange Morocco</h1>
 
-            <div class="countdown" id="countdown">5</div>
+        <p class="subtitle">
+            4G Connection Monitor
+            <br>
+            Ookla Server Request Monitor
+        </p>
 
-            <div class="server">
-                <strong>Selected server:</strong>
-                <p>Orange Rabat - ID 24469</p>
-                <p>speedtestrabat3.meditel.net.ma</p>
-                <p>Port: 8080</p>
-            </div>
-
-            <div class="status" id="status">
-                جاري إرسال طلب الاتصال...
-            </div>
-
-            <p class="note">
-                Endpoint: Ookla latency.txt<br>
-                Protocol: HTTPS<br>
-                Refresh interval: 5 seconds
-            </p>
-
+        <div class="status">
+            <span class="indicator"></span>
+            <span id="statusText">Monitor is running</span>
         </div>
+
+        <div class="timer" id="timer">5</div>
+
+        <div class="timer-label">
+            NEXT REQUEST IN SECONDS
+        </div>
+
+        <div class="details">
+            <div>
+                <strong>Network:</strong> Orange Morocco
+            </div>
+
+            <div>
+                <strong>Server:</strong> Orange Rabat
+            </div>
+
+            <div>
+                <strong>Server ID:</strong> 24469
+            </div>
+
+            <div>
+                <strong>Interval:</strong> 5 seconds
+            </div>
+
+            <div>
+                <strong>Total Requests:</strong>
+                <span id="requestCount">0</span>
+            </div>
+
+            <div>
+                <strong>Last Request:</strong>
+                <span id="lastRequest">Waiting...</span>
+            </div>
+        </div>
+
+        <button id="toggleButton" onclick="toggleMonitor()">
+            Stop Monitor
+        </button>
+
+        <p class="footer">
+            This page periodically sends requests to an Orange
+            Morocco Ookla server.
+            <br><br>
+            It does not guarantee higher internet speeds or bypass
+            network speed restrictions.
+        </p>
+
     </main>
 
     <iframe
-        class="hidden-frame"
-        id="connectionFrame"
-        title="Connection request">
-    </iframe>
+        id="requestFrame"
+        title="Connection request"
+        style="display:none"
+    ></iframe>
 
     <script>
-        "use strict";
-
-        const SERVER =
+        const SERVER_URL =
             "https://speedtestrabat3.meditel.net.ma:8080/speedtest/latency.txt";
 
-        const countdownDisplay =
-            document.getElementById("countdown");
+        const REQUEST_INTERVAL = 5000;
 
-        const statusDisplay =
-            document.getElementById("status");
-
-        const frame =
-            document.getElementById("connectionFrame");
-
+        let requestCount = 0;
         let countdown = 5;
+        let monitorRunning = true;
 
-        function sendConnectionRequest() {
-            const separator = SERVER.includes("?") ? "&" : "?";
+        const timerElement = document.getElementById("timer");
+        const statusElement = document.getElementById("statusText");
+        const countElement = document.getElementById("requestCount");
+        const lastRequestElement = document.getElementById("lastRequest");
+        const toggleButton = document.getElementById("toggleButton");
+        const requestFrame = document.getElementById("requestFrame");
 
-            frame.src = SERVER + separator + "t=" + Date.now();
+        function sendRequest() {
+            const timestamp = Date.now();
 
-            statusDisplay.textContent =
-                "تم إرسال طلب الاتصال";
+            const requestUrl =
+                SERVER_URL + "?t=" + timestamp;
+
+            requestFrame.src = requestUrl;
+
+            requestCount++;
+
+            countElement.textContent = requestCount;
+
+            lastRequestElement.textContent =
+                new Date().toLocaleTimeString();
+
+            statusElement.textContent = "Request dispatched";
         }
 
-        sendConnectionRequest();
-
-        setInterval(() => {
-            countdown--;
-
-            if (countdown <= 0) {
-                countdown = 5;
-                sendConnectionRequest();
+        function updateCountdown() {
+            if (!monitorRunning) {
+                return;
             }
 
-            countdownDisplay.textContent = countdown;
-        }, 1000);
+            countdown--;
+
+            timerElement.textContent = countdown;
+
+            if (countdown <= 0) {
+                sendRequest();
+                countdown = 5;
+            }
+        }
+
+        function toggleMonitor() {
+            monitorRunning = !monitorRunning;
+
+            if (monitorRunning) {
+                countdown = 5;
+                timerElement.textContent = countdown;
+
+                statusElement.textContent = "Monitor is running";
+                toggleButton.textContent = "Stop Monitor";
+                toggleButton.disabled = false;
+            } else {
+                statusElement.textContent = "Monitor stopped";
+                toggleButton.textContent = "Start Monitor";
+            }
+        }
+
+        sendRequest();
+
+        setInterval(updateCountdown, 1000);
     </script>
 
 </body>
